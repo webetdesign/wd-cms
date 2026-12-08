@@ -265,7 +265,10 @@ class CmsPageAdmin extends AbstractAdmin
 
             if ($object->getRoute() !== null) {
                 $form
-                    ->add('active', null, ['label' => 'cms_page.form.active.label']);
+                    ->add('active', null, [
+                        'label'    => 'cms_page.form.active.label',
+                        'required' => false,
+                    ]);
             }
 
             $form->end();                  // End form group
@@ -289,7 +292,8 @@ class CmsPageAdmin extends AbstractAdmin
                     'label'        => 'wd_seo.form.seo_preview.label'
                 ], ['translation_domain' => 'wd_seo'])
                 ->add('noIndex', null, [
-                    'label' => 'cms_page.form.no_index.label',
+                    'label'    => 'cms_page.form.no_index.label',
+                    'required' => false,
                 ])
                 ->add('seoSitemapPriority', NumberType::class, [
                     'label'       => 'cms_page.form.seo_sitemap_priority.label',
